@@ -17,6 +17,116 @@ const AUTH_PATH = path.join(DATA_DIR, 'auth.json');
 await fs.mkdir(UPLOADS_DIR, { recursive: true });
 await fs.mkdir(DATA_DIR, { recursive: true });
 
+// --- Cloud Persistence (GitHub cms-data branch, so Render free-tier restarts/deploys keep admin edits) ---
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
+const GITHUB_REPO = process.env.GITHUB_REPO || 'tiktokach67-cloud/wedding-invitation-cms';
+const GITHUB_DATA_BRANCH = process.env.GITHUB_DATA_BRANCH || 'cms-data';
+const ghWriteQueue = new Map();
+
+async function ghApi(apiPath, opts = {}) {
+  const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}${apiPath}`, {
+    ...opts,
+    headers: {
+      Authorization: `Bearer ${GITHUB_TOKEN}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'wedding-invitation-cms',
+      ...(opts.headers || {})
+    }
+  });
+  return res;
+}
+
+async function ensureDataBranch() {
+  if (!GITHUB_TOKEN) return false;
+  const check = await ghApi(`/git/ref/heads/${GITHUB_DATA_BRANCH}`);
+  if (check.ok) return true;
+  if (check.status !== 404) return false;
+  const mainRef = await ghApi('/git/ref/heads/main');
+  if (!mainRef.ok) return false;
+  const mainData = await mainRef.json();
+  const created = await ghApi('/git/refs', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ref: `refs/heads/${GITHUB_DATA_BRANCH}`, sha: mainData.object.sha })
+  });
+  return created.ok || created.status === 422;
+}
+
+async function ghGetFile(repoPath) {
+  if (!GITHUB_TOKEN) return null;
+  const res = await ghApi(`/contents/${repoPath}?ref=${encodeURIComponent(GITHUB_DATA_BRANCH)}`);
+  if (!res.ok) return null;
+  const data = await res.json();
+  if (!data || !data.content) return null;
+  return { sha: data.sha, buffer: Buffer.from(data.content, 'base64') };
+}
+
+function ghPutFile(repoPath, buffer, message) {
+  if (!GITHUB_TOKEN) return Promise.resolve(false);
+  const prev = ghWriteQueue.get(repoPath) || Promise.resolve();
+  const next = prev.catch(() => {}).then(async () => {
+    try {
+      await ensureDataBranch();
+      let sha;
+      const existing = await ghApi(`/contents/${repoPath}?ref=${encodeURIComponent(GITHUB_DATA_BRANCH)}`);
+      if (existing.ok) {
+        const meta = await existing.json();
+        sha = meta.sha;
+      }
+      const res = await ghApi(`/contents/${repoPath}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message,
+          content: buffer.toString('base64'),
+          branch: GITHUB_DATA_BRANCH,
+          ...(sha ? { sha } : {})
+        })
+      });
+      if (!res.ok) {
+        const txt = await res.text().catch(() => '');
+        console.error(`[cloud-sync] Failed to save ${repoPath}: ${res.status} ${txt}`);
+        return false;
+      }
+      return true;
+    } catch (err) {
+      console.error(`[cloud-sync] Error saving ${repoPath}:`, err.message);
+      return false;
+    }
+  });
+  ghWriteQueue.set(repoPath, next);
+  return next;
+}
+
+async function initCloudPersistence() {
+  if (!GITHUB_TOKEN) return;
+  try {
+    const ok = await ensureDataBranch();
+    if (!ok) {
+      console.warn('[cloud-sync] Could not access or create cms-data branch; using local disk.');
+      return;
+    }
+    const remoteCfg = await ghGetFile('data/config.json');
+    if (remoteCfg) {
+      await fs.writeFile(CONFIG_PATH, remoteCfg.buffer);
+      console.log('[cloud-sync] Loaded data/config.json from cms-data branch');
+    } else {
+      const localCfg = await fs.readFile(CONFIG_PATH).catch(() => null);
+      if (localCfg) await ghPutFile('data/config.json', localCfg, 'CMS: seed initial config');
+    }
+    const remoteAuth = await ghGetFile('data/auth.json');
+    if (remoteAuth) {
+      await fs.writeFile(AUTH_PATH, remoteAuth.buffer);
+      console.log('[cloud-sync] Loaded data/auth.json from cms-data branch');
+    }
+  } catch (err) {
+    console.error('[cloud-sync] Startup sync error:', err.message);
+  }
+}
+
+await initCloudPersistence();
+
 // --- Password & Session Helpers ---
 function hashPassword(password, salt = crypto.randomBytes(16).toString('hex')) {
   const hash = crypto.scryptSync(password, salt, 64).toString('hex');
@@ -51,7 +161,9 @@ async function readAuth() {
 }
 
 async function writeAuth(authData) {
-  await fs.writeFile(AUTH_PATH, JSON.stringify(authData, null, 2), 'utf8');
+  const json = JSON.stringify(authData, null, 2);
+  await fs.writeFile(AUTH_PATH, json, 'utf8');
+  await ghPutFile('data/auth.json', Buffer.from(json, 'utf8'), 'CMS: update admin credentials');
 }
 
 function parseCookies(req) {
@@ -205,7 +317,9 @@ async function readConfig() {
 
 async function writeConfig(cfg) {
   normalizeConfig(cfg);
-  await fs.writeFile(CONFIG_PATH, JSON.stringify(cfg, null, 2), 'utf8');
+  const json = JSON.stringify(cfg, null, 2);
+  await fs.writeFile(CONFIG_PATH, json, 'utf8');
+  return ghPutFile('data/config.json', Buffer.from(json, 'utf8'), 'CMS: update site config');
 }
 
 function escapeHtml(str = '') {
@@ -251,7 +365,7 @@ app.post('/api/auth/logout', (_req, res) => {
 });
 
 app.get('/api/auth/me', requireAdminApi, (req, res) => {
-  res.json({ ok: true, username: req.adminSession.username });
+  res.json({ ok: true, username: req.adminSession.username, persistent: Boolean(GITHUB_TOKEN) });
 });
 
 app.post('/api/auth/update', requireAdminApi, async (req, res) => {
@@ -300,8 +414,8 @@ app.put('/api/config', requireAdminApi, async (req, res) => {
     if (!incoming || !incoming.site || !incoming.i18n || !incoming.images) {
       return res.status(400).json({ error: 'Invalid config payload' });
     }
-    await writeConfig(incoming);
-    res.json({ ok: true, config: incoming });
+    const synced = await writeConfig(incoming);
+    res.json({ ok: true, config: incoming, persistent: synced });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -318,9 +432,13 @@ app.post('/api/reset', requireAdminApi, async (_req, res) => {
   }
 });
 
-app.post('/api/upload', requireAdminApi, upload.single('file'), (req, res) => {
+app.post('/api/upload', requireAdminApi, upload.single('file'), async (req, res) => {
   if (!req.file) {
     return res.status(400).json({ error: 'No image file uploaded' });
+  }
+  if (GITHUB_TOKEN) {
+    const buf = await fs.readFile(req.file.path);
+    await ghPutFile(`public/uploads/${req.file.filename}`, buf, `CMS: upload ${req.file.filename}`);
   }
   res.json({
     ok: true,
@@ -329,9 +447,13 @@ app.post('/api/upload', requireAdminApi, upload.single('file'), (req, res) => {
   });
 });
 
-app.post('/api/upload-audio', requireAdminApi, uploadAudio.single('file'), (req, res) => {
+app.post('/api/upload-audio', requireAdminApi, uploadAudio.single('file'), async (req, res) => {
   if (!req.file) {
     return res.status(400).json({ error: 'No audio file uploaded' });
+  }
+  if (GITHUB_TOKEN) {
+    const buf = await fs.readFile(req.file.path);
+    await ghPutFile(`public/uploads/${req.file.filename}`, buf, `CMS: upload audio ${req.file.filename}`);
   }
   res.json({
     ok: true,
@@ -474,6 +596,23 @@ app.get(['/admin', '/admin/', '/admin.html'], async (req, res) => {
   if (!session) return res.redirect('/admin/login');
   res.set('Cache-Control', 'no-store');
   res.sendFile(path.join(PUBLIC_DIR, 'admin.html'));
+});
+
+// Restore uploaded media from cms-data branch on-demand after Render restarts
+app.get('/uploads/:filename', async (req, res, next) => {
+  const safeName = path.basename(req.params.filename || '');
+  if (!safeName) return next();
+  const localPath = path.join(UPLOADS_DIR, safeName);
+  try {
+    await fs.access(localPath);
+    return next();
+  } catch {
+    if (!GITHUB_TOKEN) return next();
+    const remote = await ghGetFile(`public/uploads/${safeName}`);
+    if (!remote) return next();
+    await fs.writeFile(localPath, remote.buffer);
+    return res.sendFile(localPath);
+  }
 });
 
 // Static assets (cached 7 days for fast mobile repeat loads; dynamic routes above use no-store)
