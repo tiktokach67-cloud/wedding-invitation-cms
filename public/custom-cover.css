@@ -1,0 +1,89 @@
+/* Full Burgundy & Gold Theme — Loading Screen, Front Envelope, 3-Fold Card & Opened Invitation */
+:root {
+  --olive-950: #2a0a11;
+  --olive-900: #4a1620;
+  --olive-800: #5c1d28;
+  --olive-700: #6b212e;
+  --olive-500: #802b3a;
+  --olive-300: #b86a76;
+  --paper: #6b212e;
+  --paper-line: rgba(217, 177, 90, 0.68);
+}
+
+/* Loading Screen */
+.preloader {
+  background: radial-gradient(120% 80% at 50% 40%, #6b212e 0%, #4a1620 55%, #26090f 100%) !important;
+}
+
+.preloader__curtain {
+  background: #361018 !important;
+}
+
+.preloader__count {
+  color: #fbefc0 !important;
+}
+
+/* Envelope Gate */
+.gate {
+  background: radial-gradient(120% 80% at 50% 30%, #6b212e 0%, #4a1620 60%, #26090f 100%) !important;
+}
+
+.gate__dim {
+  background: radial-gradient(circle at 50% 45%, rgba(93, 30, 41, 0.35), rgba(26, 7, 11, 0.85)) !important;
+}
+
+.e2__back,
+.e2__pocket-l:before,
+.e2__pocket-r:before,
+.e2__pocket-b:before,
+.e2__flap-front {
+  background-color: #6b212e !important;
+  background-image:
+    radial-gradient(circle at 25% 20%, rgba(255, 220, 180, 0.12), transparent 55%),
+    radial-gradient(circle at 80% 85%, rgba(25, 4, 10, 0.35), transparent 60%),
+    url(/tex/paper-olive.webp) !important;
+  background-blend-mode: normal, normal, soft-light !important;
+  background-size: 100% 100%, 100% 100%, 320px !important;
+}
+
+.e2__back {
+  box-shadow:
+    inset 0 26px 40px -10px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1.5px rgba(217, 177, 90, 0.35),
+    0 1px 1px rgba(0, 0, 0, 0.4),
+    0 14px 36px rgba(0, 0, 0, 0.65),
+    0 32px 72px rgba(0, 0, 0, 0.75) !important;
+}
+
+.e2__flap-border,
+.e2__emboss {
+  filter: sepia(1) saturate(2.3) hue-rotate(4deg) brightness(1.25) !important;
+  opacity: 0.82 !important;
+}
+
+.e2__flap-back {
+  background-color: #49151e !important;
+}
+
+.e2__flap-foil path {
+  stroke: url(#g-foil) !important;
+  stroke-width: 1.1 !important;
+  opacity: 0.9 !important;
+}
+
+/* Opened 3-fold card & Paper cards after opening */
+.e2__card,
+.tri__face,
+.paper {
+  background-color: #6b212e !important;
+  background-blend-mode: soft-light !important;
+  border-color: rgba(217, 177, 90, 0.45) !important;
+}
+
+.e2__tri--l .tri__out {
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.25), transparent 30%, rgba(255, 240, 210, 0.05) 80%, rgba(0, 0, 0, 0.2)), url(/tex/paper-cream.webp) !important;
+}
+
+.e2__tri--r .tri__out {
+  background-image: linear-gradient(270deg, rgba(0, 0, 0, 0.25), transparent 30%, rgba(255, 240, 210, 0.05) 80%, rgba(0, 0, 0, 0.2)), url(/tex/paper-cream.webp) !important;
+}

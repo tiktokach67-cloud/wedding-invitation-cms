@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="km">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ផ្ទាំងគ្រប់គ្រង · កែសម្រួលធៀបការ</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__kicker" data-i18n="brandKicker">ប្រព័ន្ធគ្រប់គ្រងធៀបការ</div>
+        <h1 class="brand__title" data-i18n="brandTitle">ផ្ទាំងគ្រប់គ្រង</h1>
+      </div>
+
+      <nav class="nav" id="sidebar-nav">
+        <button class="nav__btn is-active" data-tab="envelope" type="button"><span data-i18n="tabEnvelope">📁 ១. ស្រោមសំបុត្រដំបូង</span></button>
+        <button class="nav__btn" data-tab="trifold" type="button"><span data-i18n="tabTrifold">📁 ២. កាតបើក ៣ ផ្នែក</span></button>
+        <button class="nav__btn" data-tab="hero" type="button"><span data-i18n="tabHero">📁 ៣. ក្របធៀបការធំ (Hero)</span></button>
+        <button class="nav__btn" data-tab="card" type="button"><span data-i18n="tabCard">📁 ៤. សន្លឹកធៀបការ</span></button>
+        <button class="nav__btn" data-tab="couple" type="button"><span data-i18n="tabCouple">📁 ៥. គូស្វាមី និងរាប់ថយក្រោយ</span></button>
+        <button class="nav__btn" data-tab="programme" type="button"><span data-i18n="tabProgramme">📁 ៦. កម្មវិធីសិរីមង្គល</span></button>
+        <button class="nav__btn" data-tab="story" type="button"><span data-i18n="tabStory">📁 ៧. ដំណើររឿង</span><span class="nav__badge" id="badge-story">11</span></button>
+        <button class="nav__btn" data-tab="pond" type="button"><span data-i18n="tabPond">📁 ៨. ស្រះឈូក</span></button>
+        <button class="nav__btn" data-tab="gallery" type="button"><span data-i18n="tabGallery">📁 ៩. វិចិត្រសាលរូបភាព</span><span class="nav__badge" id="badge-gallery">34</span></button>
+        <button class="nav__btn" data-tab="venue" type="button"><span data-i18n="tabVenue">📁 ១០. ទីតាំង និងផែនទី</span></button>
+        <button class="nav__btn" data-tab="gift" type="button"><span data-i18n="tabGift">📁 ១១. ចំណងដៃ និងពាក្យអរគុណ</span></button>
+        <button class="nav__btn" data-tab="settings" type="button"><span data-i18n="tabSettings">📁 ១២. បទចម្រៀង និងគណនី</span></button>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a class="btn" href="/" target="_blank" rel="noopener" data-i18n="openLive">បើកមើលធៀបការផ្ទាល់ ↗</a>
+        <button class="btn btn--sm" id="btn-logout" type="button" data-i18n="signOut">ចាកចេញ</button>
+        <button class="btn btn--danger btn--sm" id="btn-reset" type="button" data-i18n="resetAll">កំណត់ឡើងវិញដូចដើម</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <span class="topbar__title" id="topbar-title">១. ស្រោមសំបុត្រដំបូង</span>
+          <span class="topbar__status" id="save-status">បានផ្ទុក</span>
+        </div>
+        <div class="topbar__actions">
+          <button class="btn btn--sm" id="btn-lang" type="button">EN / ខ្មែរ</button>
+          <button class="btn btn--sm" id="btn-toggle-review" type="button" data-i18n="toggleReview">បិទ/បើក Review</button>
+          <button class="btn btn--primary" id="btn-save" type="button" data-i18n="saveChanges">រក្សាទុក និង Review</button>
+        </div>
+      </header>
+
+      <div class="workspace" id="workspace">
+        <main class="content">
+          <!-- 1. FRONT ENVELOPE -->
+          <section class="tab-panel is-active" id="tab-envelope">
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="envTitle">ស្រោមសំបុត្រដំបូង (មុនពេលបើក)</h2>
+                  <p class="card__sub" data-i18n="envSub">កែប្រែអក្សរកាត់គូស្វាមី និងសារលើស្រោមសំបុត្រមុនពេលភ្ញៀវចុចត្រាបើក។</p>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label data-i18n="groomInitKm">អក្សរកាត់កូនកំលោះ (ខ្មែរ)</label><input type="text" id="groom-init-km" /></div>
+                <div class="field"><label data-i18n="brideInitKm">អក្សរកាត់កូនក្រមុំ (ខ្មែរ)</label><input type="text" id="bride-init-km" /></div>
+                <div class="field"><label data-i18n="groomInitEn">អក្សរកាត់កូនកំលោះ (អង់គ្លេស)</label><input type="text" id="groom-init-en" /></div>
+                <div class="field"><label data-i18n="brideInitEn">អក្សរកាត់កូនក្រមុំ (អង់គ្លេស)</label><input type="text" id="bride-init-en" /></div>
+                <div class="field"><label data-i18n="frontKickerKm">ចំណងជើងខាងលើ (ខ្មែរ)</label><input type="text" id="front-kicker-km" /></div>
+                <div class="field"><label data-i18n="frontKickerEn">ចំណងជើងខាងលើ (អង់គ្លេស)</label><input type="text" id="front-kicker-en" /></div>
+                <div class="field"><label data-i18n="frontSubKm">ចំណងជើងរងខាងលើ (ខ្មែរ)</label><input type="text" id="front-sub-km" /></div>
+                <div class="field"><label data-i18n="frontSubEn">ចំណងជើងរងខាងលើ (អង់គ្លេស)</label><input type="text" id="front-sub-en" /></div>
+                <div class="field"><label data-i18n="frontInviteKm">ពាក្យគោរពអញ្ជើញ (ខ្មែរ)</label><input type="text" id="front-invite-km" /></div>
+                <div class="field"><label data-i18n="frontInviteEn">ពាក្យគោរពអញ្ជើញ (អង់គ្លេស)</label><input type="text" id="front-invite-en" /></div>
+                <div class="field"><label data-i18n="frontGuestKm">ឈ្មោះភ្ញៀវលំនាំដើម (ខ្មែរ)</label><input type="text" id="front-guest-km" /></div>
+                <div class="field"><label data-i18n="frontGuestEn">ឈ្មោះភ្ញៀវលំនាំដើម (អង់គ្លេស)</label><input type="text" id="front-guest-en" /></div>
+                <div class="field"><label data-i18n="frontTapKm">សារណែនាំចុចបើក (ខ្មែរ)</label><input type="text" id="front-tap-km" /></div>
+                <div class="field"><label data-i18n="frontTapEn">សារណែនាំចុចបើក (អង់គ្លេស)</label><input type="text" id="front-tap-en" /></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 1b. 3-FOLD CARD -->
+          <section class="tab-panel" id="tab-trifold">
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="trifoldCenterTitle">កាតបើក ៣ ផ្នែក · ផ្ទាំងកណ្តាល</h2>
+                  <p class="card__sub" data-i18n="trifoldCenterSub">កែប្រែចំណងជើង ឈ្មោះកាត់គូស្វាមី និងពាក្យអញ្ជើញនៅផ្ទាំងកណ្តាល។</p>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label data-i18n="frontKickerKm">ចំណងជើងខាងលើ (ខ្មែរ)</label><input type="text" id="tri-kicker-km" /></div>
+                <div class="field"><label data-i18n="frontKickerEn">ចំណងជើងខាងលើ (អង់គ្លេស)</label><input type="text" id="tri-kicker-en" /></div>
+                <div class="field"><label data-i18n="groomInitKm">ឈ្មោះកាត់កូនកំលោះ (ខ្មែរ)</label><input type="text" id="tri-groom-init-km" /></div>
+                <div class="field"><label data-i18n="brideInitKm">ឈ្មោះកាត់កូនក្រមុំ (ខ្មែរ)</label><input type="text" id="tri-bride-init-km" /></div>
+                <div class="field"><label data-i18n="frontInviteKm">ពាក្យគោរពអញ្ជើញ (ខ្មែរ)</label><input type="text" id="tri-invite-km" /></div>
+                <div class="field"><label data-i18n="frontInviteEn">ពាក្យគោរពអញ្ជើញ (អង់គ្លេស)</label><input type="text" id="tri-invite-en" /></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="trifoldRightTitle">ផ្ទាំងខាងស្តាំ · ផែនទី និងលេខទូរស័ព្ទ</h2>
+                  <p class="card__sub" data-i18n="trifoldRightSub">កែប្រែចំណងជើងលេខទូរស័ព្ទ ស្លាកផ្ទះកម្មវិធី និងលេខទូរស័ព្ទម្ចាស់កម្មវិធី។</p>
+                </div>
+                <button class="btn btn--sm" id="btn-tri-add-contact" type="button" data-i18n="addContact">+ បន្ថែមលេខទូរស័ព្ទ</button>
+              </div>
+              <div class="grid-2" style="margin-bottom:12px">
+                <div class="field"><label data-i18n="contactHeadingKm">ចំណងជើងលេខទូរស័ព្ទ (ខ្មែរ)</label><input type="text" id="tri-contact-title-km" /></div>
+                <div class="field"><label data-i18n="contactHeadingEn">ចំណងជើងលេខទូរស័ព្ទ (អង់គ្លេស)</label><input type="text" id="tri-contact-title-en" /></div>
+                <div class="field"><label data-i18n="houseLabelKm">ស្លាកសញ្ញាទីតាំងលើផែនទី (ខ្មែរ)</label><input type="text" id="tri-house-label-km" /></div>
+                <div class="field"><label data-i18n="houseLabelEn">ស្លាកសញ្ញាទីតាំងលើផែនទី (អង់គ្លេស)</label><input type="text" id="tri-house-label-en" /></div>
+              </div>
+              <div id="tri-contacts-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="trifoldLeftTitle">ផ្ទាំងខាងឆ្វេង · កម្មវិធីសិរីមង្គល</h2>
+                  <p class="card__sub" data-i18n="trifoldLeftSub">ផ្ទាំងខាងឆ្វេងទាញទិន្នន័យពីកម្មវិធីសិរីមង្គលដោយស្វ័យប្រវត្តិ។</p>
+                </div>
+                <button class="btn btn--sm" id="btn-jump-programme" type="button" data-i18n="editFullProgramme">កែប្រែកម្មវិធីពេញលេញ →</button>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label data-i18n="progCardTitleKm">ចំណងជើងកាតកម្មវិធី (ខ្មែរ)</label><input type="text" id="tri-prog-title-km" /></div>
+                <div class="field"><label data-i18n="progCardTitleEn">ចំណងជើងកាតកម្មវិធី (អង់គ្លេស)</label><input type="text" id="tri-prog-title-en" /></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. HERO COVER -->
+          <section class="tab-panel" id="tab-hero">
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="heroEditTitle">ក្របធៀបការធំ (Hero Cover)</h2>
+                  <p class="card__sub" data-i18n="heroEditSub">កែប្រែឈ្មោះមាសធំ អក្សរលើក្រប និងរូបភាពផ្ទៃខាងក្រោយ។</p>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label data-i18n="heroGroomOverride">ឈ្មោះមាសធំ - កូនកំលោះ (ទុកទទេដើម្បីប្រើឈ្មោះដើម)</label><input type="text" id="hero-groom-km" /></div>
+                <div class="field"><label data-i18n="heroBrideOverride">ឈ្មោះមាសធំ - កូនក្រមុំ (ទុកទទេដើម្បីប្រើឈ្មោះដើម)</label><input type="text" id="hero-bride-km" /></div>
+                <div class="field"><label data-i18n="heroScrollKm">សារណែនាំរំកិលចុះ (ខ្មែរ)</label><input type="text" id="hero-scroll-km" /></div>
+                <div class="field"><label data-i18n="heroScrollEn">សារណែនាំរំកិលចុះ (អង់គ្លេស)</label><input type="text" id="hero-scroll-en" /></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="heroImgTitle">រូបភាពផ្ទៃខាងក្រោយក្របធៀបការធំ</h2>
+                  <p class="card__sub" data-i18n="heroImgSub">ផ្ទុកឡើងរូបភាពថ្មីសម្រាប់អេក្រង់កុំព្យូទ័រ និងទូរស័ព្ទ។</p>
+                </div>
+              </div>
+              <div class="img-grid" id="hero-images-grid"></div>
+            </div>
+          </section>
+
+          <!-- 3. INVITATION CARD -->
+          <section class="tab-panel" id="tab-card">
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="cardSectionTitle">សន្លឹកធៀបការផ្លូវការ</h2>
+                  <p class="card__sub" data-i18n="cardSectionSub">កែប្រែឈ្មោះមាតាបិតា ឈ្មោះកូនប្រុស-ស្រី ខ្លឹមសារអញ្ជើញ និងរូបភាពស៊ុមកោង។</p>
+                </div>
+                <div id="vis-slot-words"></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label data-i18n="groomKm">ឈ្មោះកូនកំលោះ (ខ្មែរ)</label><input type="text" id="groom-km" /></div>
+                <div class="field"><label data-i18n="groomEn">ឈ្មោះកូនកំលោះ (អង់គ្លេស)</label><input type="text" id="groom-en" /></div>
+                <div class="field"><label data-i18n="brideKm">ឈ្មោះកូនក្រមុំ (ខ្មែរ)</label><input type="text" id="bride-km" /></div>
+                <div class="field"><label data-i18n="brideEn">ឈ្មោះកូនក្រមុំ (អង់គ្លេស)</label><input type="text" id="bride-en" /></div>
+                <div class="field"><label data-i18n="groomFatherKm">ឪពុកកូនកំលោះ (ខ្មែរ)</label><input type="text" id="groom-father-km" /></div>
+                <div class="field"><label data-i18n="groomFatherEn">ឪពុកកូនកំលោះ (អង់គ្លេស)</label><input type="text" id="groom-father-en" /></div>
+                <div class="field"><label data-i18n="groomMotherKm">ម្តាយកូនកំលោះ (ខ្មែរ)</label><input type="text" id="groom-mother-km" /></div>
+                <div class="field"><label data-i18n="groomMotherEn">ម្តាយកូនកំលោះ (អង់គ្លេស)</label><input type="text" id="groom-mother-en" /></div>
+                <div class="field"><label data-i18n="brideFatherKm">ឪពុកកូនក្រមុំ (ខ្មែរ)</label><input type="text" id="bride-father-km" /></div>
+                <div class="field"><label data-i18n="brideFatherEn">ឪពុកកូនក្រមុំ (អង់គ្លេស)</label><input type="text" id="bride-father-en" /></div>
+                <div class="field"><label data-i18n="brideMotherKm">ម្តាយកូនក្រមុំ (ខ្មែរ)</label><input type="text" id="bride-mother-km" /></div>
+                <div class="field"><label data-i18n="brideMotherEn">ម្តាយកូនក្រមុំ (អង់គ្លេស)</label><input type="text" id="bride-mother-en" /></div>
+              </div>
+              <hr style="border:0;border-top:1px solid var(--border);margin:14px 0" />
+              <div id="card-texts-grid"></div>
+              <div class="grid-2">
+                <div class="field"><label data-i18n="cardWhenKm">កថាខណ្ឌ "ពេលវេលា និងទីកន្លែង" (ខ្មែរ)</label><textarea id="card-when-km"></textarea></div>
+                <div class="field"><label data-i18n="cardWhenEn">កថាខណ្ឌ "ពេលវេលា និងទីកន្លែង" (អង់គ្លេស)</label><textarea id="card-when-en"></textarea></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card__head"><div><h2 class="card__title" data-i18n="cardPhotoTitle">រូបភាពស៊ុមកោងក្បែរសន្លឹកធៀបការ</h2></div></div>
+              <div class="img-grid" id="card-images-grid"></div>
+            </div>
+          </section>
+
+          <!-- 4. COUPLE & COUNTDOWN -->
+          <section class="tab-panel" id="tab-couple">
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="coupleSectionTitle">ផ្នែកគូស្វាមីភរិយា</h2>
+                  <p class="card__sub" data-i18n="coupleSectionSub">កែប្រែអត្ថបទ និងរូបភាពគូស្វាមីភរិយានៅកណ្តាល។</p>
+                </div>
+                <div id="vis-slot-couple"></div>
+              </div>
+              <div id="couple-texts-grid"></div>
+              <div class="img-grid" id="couple-images-grid" style="margin-top:12px"></div>
+            </div>
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="countdownSectionTitle">កាលបរិច្ឆេទ និងនាឡិការាប់ថយក្រោយ</h2>
+                  <p class="card__sub" data-i18n="countdownSectionSub">កំណត់ថ្ងៃរៀបការ និងពាក្យជូនពរផ្ទៃខាងក្រោយ។</p>
+                </div>
+                <div id="vis-slot-countdown"></div>
+              </div>
+              <div class="grid-3">
+                <div class="field"><label data-i18n="weddingDate">ថ្ងៃ និងម៉ោងរៀបការ (កម្ពុជា UTC+7)</label><input type="datetime-local" id="wedding-date" /></div>
+                <div class="field"><label data-i18n="lunarKm">ថ្ងៃចន្ទគតិ (ខ្មែរ)</label><input type="text" id="lunar-km" /></div>
+                <div class="field"><label data-i18n="lunarEn">ថ្ងៃចន្ទគតិ (អង់គ្លេស)</label><input type="text" id="lunar-en" /></div>
+              </div>
+              <div id="countdown-texts-grid"></div>
+            </div>
+          </section>
+
+          <!-- 5. PROGRAMME -->
+          <section class="tab-panel" id="tab-programme">
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="progTitle">កម្មវិធីសិរីមង្គលអាពាហ៍ពិពាហ៍</h2>
+                  <p class="card__sub" data-i18n="progSub">កែប្រែម៉ោង និងលំដាប់ពិធីសម្រាប់ថ្ងៃទី១ និងថ្ងៃទី២។</p>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <div id="vis-slot-programme"></div>
+                  <button class="btn btn--sm" id="btn-add-day" type="button" data-i18n="addDay">+ បន្ថែមថ្ងៃកម្មវិធី</button>
+                </div>
+              </div>
+              <div class="grid-2" style="margin-bottom:14px">
+                <div class="field"><label data-i18n="progCardTitleKm">ចំណងជើងកាតកម្មវិធី (ខ្មែរ)</label><input type="text" id="prog-card-title-km" /></div>
+                <div class="field"><label data-i18n="progCardTitleEn">ចំណងជើងកាតកម្មវិធី (អង់គ្លេស)</label><input type="text" id="prog-card-title-en" /></div>
+              </div>
+              <div id="programme-days-list"></div>
+            </div>
+          </section>
+
+          <!-- 6. STORY -->
+          <section class="tab-panel" id="tab-story">
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="storyCardTitle">រូបភាពដំណើររឿងផ្តេក</h2>
+                  <p class="card__sub" data-i18n="storyCardSub">កែប្រែចំណងជើង រូបភាព និងសមាមាត្ររូបភាព។</p>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <div id="vis-slot-story"></div>
+                  <button class="btn btn--sm" id="btn-add-story" type="button" data-i18n="addStory">+ បន្ថែមរូបដំណើររឿង</button>
+                </div>
+              </div>
+              <div id="story-texts-grid" style="margin-bottom:14px"></div>
+              <div class="img-grid" id="story-grid"></div>
+            </div>
+          </section>
+
+          <!-- 7. LOTUS POND -->
+          <section class="tab-panel" id="tab-pond">
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="pondSectionTitle">ស្រះឈូកបណ្ដែតប្រទីប</h2>
+                  <p class="card__sub" data-i18n="pondSectionSub">កែប្រែអត្ថបទ និងរូបភាពផ្ទៃទឹកបណ្ដែតប្រទីប។</p>
+                </div>
+                <div id="vis-slot-pond"></div>
+              </div>
+              <div id="pond-texts-grid" style="margin-bottom:14px"></div>
+              <div class="img-grid" id="pond-images-grid"></div>
+            </div>
+          </section>
+
+          <!-- 8. GALLERY -->
+          <section class="tab-panel" id="tab-gallery">
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="galleryCardTitle">វិចិត្រសាលរូបភាព</h2>
+                  <p class="card__sub" data-i18n="galleryCardSub">ផ្ទុកឡើងរូបភាពថ្មី (អាចរើសច្រើនសន្លឹកព្រមគ្នា) ជំនួសរូបភាព ឬលុបរូបភាព។</p>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <div id="vis-slot-gallery"></div>
+                  <button class="btn btn--primary btn--sm" id="btn-add-gallery" type="button" data-i18n="uploadGallery">+ ផ្ទុកឡើងរូបភាពវិចិត្រសាល</button>
+                </div>
+              </div>
+              <div id="gallery-texts-grid" style="margin-bottom:14px"></div>
+              <div class="gal-grid" id="gallery-grid"></div>
+            </div>
+          </section>
+
+          <!-- 9. VENUE & MAP -->
+          <section class="tab-panel" id="tab-venue">
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="venueCardTitle">ឈ្មោះទីកន្លែង និងអាសយដ្ឋាន</h2>
+                  <p class="card__sub" data-i18n="venueCardSub">កែប្រែឈ្មោះទីកន្លែងលើក្រប ផ្នែកទីតាំង និងប្រតិទិន។</p>
+                </div>
+                <div id="vis-slot-venue"></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label data-i18n="venueNameKm">ឈ្មោះទីកន្លែង (ខ្មែរ)</label><input type="text" id="venue-name-km" /></div>
+                <div class="field"><label data-i18n="venueNameEn">ឈ្មោះទីកន្លែង (អង់គ្លេស)</label><input type="text" id="venue-name-en" /></div>
+                <div class="field"><label data-i18n="venueAddrKm">អាសយដ្ឋានពេញ (ខ្មែរ)</label><textarea id="venue-addr-km"></textarea></div>
+                <div class="field"><label data-i18n="venueAddrEn">អាសយដ្ឋានពេញ (អង់គ្លេស)</label><textarea id="venue-addr-en"></textarea></div>
+                <div class="field"><label data-i18n="venueNoteKm">កំណត់សម្គាល់ទីតាំង (ខ្មែរ - ជាជម្រើស)</label><input type="text" id="venue-note-km" /></div>
+                <div class="field"><label data-i18n="venueNoteEn">កំណត់សម្គាល់ទីតាំង (អង់គ្លេស - ជាជម្រើស)</label><input type="text" id="venue-note-en" /></div>
+                <div class="field"><label data-i18n="houseLabelKm">ស្លាកសញ្ញាទីតាំងលើផែនទី (ខ្មែរ)</label><input type="text" id="house-label-km" /></div>
+                <div class="field"><label data-i18n="houseLabelEn">ស្លាកសញ្ញាទីតាំងលើផែនទី (អង់គ្លេស)</label><input type="text" id="house-label-en" /></div>
+              </div>
+              <div id="venue-texts-grid"></div>
+            </div>
+
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="gmapsTitle">កូអរដោនេ Google Maps និងផែនទីផ្ទាល់</h2>
+                  <p class="card__sub" data-i18n="gmapsSub">បិទភ្ជាប់តំណភ្ជាប់ Google Maps ដើម្បីទាញយកកូអរដោនេដោយស្វ័យប្រវត្តិ។</p>
+                </div>
+              </div>
+              <div class="field">
+                <label data-i18n="gmapsPasteLabel">ទាញយកកូអរដោនេពីតំណភ្ជាប់ Google Maps</label>
+                <div style="display:flex;gap:8px">
+                  <input type="text" id="maps-paste" placeholder="https://www.google.com/maps/@11.5564,104.9282,15z" />
+                  <button class="btn" id="btn-parse-maps" type="button" data-i18n="extractLatLng">ទាញយកកូអរដោនេ</button>
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="field"><label data-i18n="latLabel">រយៈទទឹង (Latitude)</label><input type="number" step="any" id="venue-lat" /></div>
+                <div class="field"><label data-i18n="lngLabel">រយៈបណ្តោយ (Longitude)</label><input type="number" step="any" id="venue-lng" /></div>
+                <div class="field"><label data-i18n="mapsBtnUrl">តំណភ្ជាប់ប៊ូតុងបើក Google Maps</label><input type="url" id="venue-maps-url" /></div>
+              </div>
+              <div class="map-preview"><iframe id="admin-map-iframe" title="Live Map Preview" loading="lazy"></iframe></div>
+            </div>
+
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="customMapTitle">រូបភាពផែនទីផ្ទាល់ខ្លួន (ជាជម្រើស)</h2>
+                  <p class="card__sub" data-i18n="customMapSub">ទុកទទេដើម្បីប្រើផែនទីគំនូរដើម ឬផ្ទុកឡើងរូបភាពផែនទីផ្ទាល់ខ្លួន។</p>
+                </div>
+                <div style="display:flex;gap:8px">
+                  <button class="btn btn--sm" id="btn-upload-map" type="button" data-i18n="uploadMapImg">ផ្ទុកឡើងរូបផែនទី</button>
+                  <button class="btn btn--danger btn--sm" id="btn-clear-map" type="button" data-i18n="useDefaultMap">ប្រើផែនទីគំនូរដើម</button>
+                </div>
+              </div>
+              <div class="field"><label data-i18n="customMapUrl">តំណ URL រូបភាពផែនទីផ្ទាល់ខ្លួន</label><input type="text" id="venue-map-custom" /></div>
+              <div id="custom-map-preview-wrap" style="display:none;max-width:420px;border-radius:10px;overflow:hidden;border:1px solid var(--border)">
+                <img id="custom-map-preview" alt="Custom venue map" style="width:100%;display:block" />
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="contactsTitle">លេខទូរស័ព្ទម្ចាស់កម្មវិធី</h2>
+                  <p class="card__sub" data-i18n="contactsSub">បង្ហាញលើសន្លឹកធៀបការ និងផ្នែកទីតាំង។</p>
+                </div>
+                <button class="btn btn--sm" id="btn-add-contact" type="button" data-i18n="addContact">+ បន្ថែមលេខទូរស័ព្ទ</button>
+              </div>
+              <div id="contacts-list"></div>
+            </div>
+          </section>
+
+          <!-- 10. GIFT & THANK YOU -->
+          <section class="tab-panel" id="tab-gift">
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="giftQrTitle">ចំណងដៃ (KHQR / ABA Pay)</h2>
+                  <p class="card__sub" data-i18n="giftQrSub">កែប្រែអត្ថបទ រូបភាព KHQR / ABA Pay QR និងឈ្មោះគណនី។</p>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <div id="vis-slot-gift"></div>
+                  <button class="btn btn--sm" id="btn-add-gift" type="button" data-i18n="addGift">+ បន្ថែមកាត QR</button>
+                </div>
+              </div>
+              <div id="gift-texts-grid" style="margin-bottom:14px"></div>
+              <div class="img-grid" id="gift-cards-grid"></div>
+            </div>
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="thanksTitle">ពាក្យអរគុណ (បាតទំព័រ)</h2>
+                  <p class="card__sub" data-i18n="thanksSub">កែប្រែសារថ្លែងអំណរគុណនៅផ្នែកខាងក្រោមនៃធៀបការ។</p>
+                </div>
+              </div>
+              <div id="thanks-texts-grid"></div>
+            </div>
+          </section>
+
+          <!-- 11. SONG & ACCOUNT -->
+          <section class="tab-panel" id="tab-settings">
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="musicCardTitle">បទចម្រៀងផ្ទៃខាងក្រោយ</h2>
+                  <p class="card__sub" data-i18n="musicCardSub">ផ្ទុកឡើងឯកសារបទចម្រៀង (.mp3, .m4a, .wav, .ogg) ឬបិទភ្ជាប់តំណ URL បទចម្រៀង។</p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="music-url" data-i18n="musicUrlLabel">តំណ URL បទចម្រៀង</label>
+                <input type="text" id="music-url" placeholder="/uploads/song.mp3" />
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+                <button class="btn btn--primary" id="btn-upload-audio" type="button" data-i18n="uploadSong">ផ្ទុកឡើងបទចម្រៀង (.mp3 / .m4a)</button>
+                <button class="btn btn--sm" id="btn-clear-audio" type="button" data-i18n="useDefaultChime">ប្រើសំឡេងភ្លេងដើម (Built-in Chime)</button>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label data-i18n="audioPreviewLabel">សាកល្បងស្តាប់បទចម្រៀង</label>
+                <audio id="audio-preview" controls style="width:100%;margin-top:4px"></audio>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__head">
+                <div>
+                  <h2 class="card__title" data-i18n="secCardTitle">គណនីអ្នកគ្រប់គ្រង និងពាក្យសម្ងាត់</h2>
+                  <p class="card__sub" data-i18n="secCardSub">ផ្លាស់ប្តូរឈ្មោះអ្នកប្រើប្រាស់ ឬពាក្យសម្ងាត់សម្រាប់ចូលប្រើប្រាស់ផ្ទាំងគ្រប់គ្រងនេះ។</p>
+                </div>
+              </div>
+              <form id="security-form">
+                <div class="field"><label for="sec-username" data-i18n="secUser">ឈ្មោះអ្នកប្រើប្រាស់</label><input type="text" id="sec-username" autocomplete="username" required /></div>
+                <div class="field"><label for="sec-current-pass" data-i18n="secCurrPass">ពាក្យសម្ងាត់បច្ចុប្បន្ន (ចាំបាច់ដើម្បីរក្សាទុក)</label><input type="password" id="sec-current-pass" autocomplete="current-password" required /></div>
+                <div class="field"><label for="sec-new-pass" data-i18n="secNewPass">ពាក្យសម្ងាត់ថ្មី (ទុកទទេដើម្បីរក្សាពាក្យសម្ងាត់ចាស់)</label><input type="password" id="sec-new-pass" autocomplete="new-password" /></div>
+                <div class="field"><label for="sec-confirm-pass" data-i18n="secConfirmPass">បញ្ជាក់ពាក្យសម្ងាត់ថ្មី</label><input type="password" id="sec-confirm-pass" autocomplete="new-password" /></div>
+                <button class="btn btn--primary" id="btn-save-auth" type="submit" data-i18n="secSubmit">រក្សាទុកឈ្មោះ និងពាក្យសម្ងាត់</button>
+              </form>
+            </div>
+          </section>
+        </main>
+
+        <!-- RIGHT LIVE REVIEW PANE -->
+        <aside class="review-pane" id="review-pane">
+          <div class="review-pane__bar">
+            <span class="review-pane__title" data-i18n="reviewTitle">មើលលទ្ធផលផ្ទាល់ (Live Review)</span>
+            <div class="review-pane__controls">
+              <button class="btn btn--sm is-active" id="btn-rev-mobile" type="button" data-i18n="revMobile">ទូរស័ព្ទ</button>
+              <button class="btn btn--sm" id="btn-rev-desktop" type="button" data-i18n="revDesktop">កុំព្យូទ័រ</button>
+              <button class="btn btn--sm" id="btn-rev-refresh" type="button" title="Refresh">↻</button>
+              <a class="btn btn--sm" href="/" target="_blank" rel="noopener" title="Open Fullscreen">↗</a>
+            </div>
+          </div>
+          <div class="review-pane__body">
+            <iframe class="review-frame is-mobile" id="review-iframe" src="/?lang=km" title="Live Invitation Review"></iframe>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="single-file-input" class="hidden-file" accept="image/*" />
+  <input type="file" id="multi-file-input" class="hidden-file" accept="image/*" multiple />
+  <input type="file" id="audio-file-input" class="hidden-file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" />
+  <div class="toast" id="toast" role="status"></div>
+
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: wedding-invitation-cms
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.mjs
+    envVars:
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASS
+        value: admin123

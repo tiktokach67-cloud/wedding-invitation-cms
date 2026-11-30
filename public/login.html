@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="km">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ចូលប្រើប្រាស់ · ផ្ទាំងគ្រប់គ្រងធៀបការ</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/admin.css" />
+  <style>
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(217, 177, 90, 0.12), transparent 55%),
+        var(--bg);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+    .login-lang {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+    .login-card__kicker {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .login-card__title {
+      margin: 6px 0 4px;
+      font-family: var(--font-sans);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--gold-hi);
+    }
+    .login-card__sub {
+      margin: 0 0 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .login-error {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(217, 83, 79, 0.16);
+      border: 1px solid rgba(217, 83, 79, 0.5);
+      color: #ffb3b0;
+      font-size: 13px;
+    }
+    .login-error.is-show {
+      display: block;
+    }
+    .login-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .login-actions .btn {
+      width: 100%;
+      padding: 11px 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-wrap">
+    <form class="login-card" id="login-form">
+      <button class="btn btn--sm login-lang" id="lang-btn" type="button">ខ្មែរ / EN</button>
+      <div class="login-card__kicker" data-t="kicker">ប្រព័ន្ធគ្រប់គ្រងធៀបការ</div>
+      <h1 class="login-card__title" data-t="title">ចូលផ្ទាំងគ្រប់គ្រង</h1>
+      <p class="login-card__sub" data-t="sub">សូមបញ្ចូលឈ្មោះអ្នកប្រើប្រាស់ និងពាក្យសម្ងាត់ ដើម្បីកែសម្រួលធៀបការ។</p>
+
+      <div class="login-error" id="login-error"></div>
+
+      <div class="field">
+        <label for="username" data-t="username">ឈ្មោះអ្នកប្រើប្រាស់</label>
+        <input type="text" id="username" name="username" autocomplete="username" required autofocus />
+      </div>
+
+      <div class="field">
+        <label for="password" data-t="password">ពាក្យសម្ងាត់</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required />
+      </div>
+
+      <div class="login-actions">
+        <button class="btn btn--primary" id="btn-login" type="submit" data-t="signIn">ចូលប្រើប្រាស់</button>
+        <a class="btn" href="/" data-t="back">← ត្រឡប់ទៅធៀបការ</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const DICT = {
+      km: {
+        docTitle: 'ចូលប្រើប្រាស់ · ផ្ទាំងគ្រប់គ្រងធៀបការ',
+        kicker: 'ប្រព័ន្ធគ្រប់គ្រងធៀបការ',
+        title: 'ចូលផ្ទាំងគ្រប់គ្រង',
+        sub: 'សូមបញ្ចូលឈ្មោះអ្នកប្រើប្រាស់ និងពាក្យសម្ងាត់ ដើម្បីកែសម្រួលធៀបការ។',
+        username: 'ឈ្មោះអ្នកប្រើប្រាស់',
+        password: 'ពាក្យសម្ងាត់',
+        signIn: 'ចូលប្រើប្រាស់',
+        signingIn: 'កំពុងចូល...',
+        back: '← ត្រឡប់ទៅធៀបការ',
+        invalidCreds: 'ឈ្មោះអ្នកប្រើប្រាស់ ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ',
+        toggle: 'EN / ខ្មែរ'
+      },
+      en: {
+        docTitle: 'Admin Login · Wedding Invitation Editor',
+        kicker: 'Wedding CMS',
+        title: 'Admin Sign In',
+        sub: 'Enter your username and password to manage the invitation.',
+        username: 'Username',
+        password: 'Password',
+        signIn: 'Sign In to Dashboard',
+        signingIn: 'Signing in...',
+        back: '← Back to Live Invitation',
+        invalidCreds: 'Invalid username or password',
+        toggle: 'ខ្មែរ / EN'
+      }
+    };
+
+    let lang = localStorage.getItem('admin_lang') || 'km';
+
+    function applyLang() {
+      const t = DICT[lang] || DICT.km;
+      document.documentElement.lang = lang;
+      document.title = t.docTitle;
+      document.getElementById('lang-btn').textContent = t.toggle;
+      document.querySelectorAll('[data-t]').forEach((el) => {
+        const key = el.dataset.t;
+        if (t[key]) el.textContent = t[key];
+      });
+    }
+
+    document.getElementById('lang-btn').addEventListener('click', () => {
+      lang = lang === 'km' ? 'en' : 'km';
+      localStorage.setItem('admin_lang', lang);
+      applyLang();
+    });
+
+    applyLang();
+
+    const form = document.getElementById('login-form');
+    const errEl = document.getElementById('login-error');
+    const btn = document.getElementById('btn-login');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const t = DICT[lang] || DICT.km;
+      errEl.classList.remove('is-show');
+      btn.disabled = true;
+      btn.textContent = t.signingIn;
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(lang === 'km' ? t.invalidCreds : (data.error || t.invalidCreds));
+        }
+        window.location.href = '/admin';
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.add('is-show');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t.signIn;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+/* Keep staggered diagonal lockup style with groom name cleanly under crest & heart centered in gap across all sections */
+.lockup:not(.hud__mono .lockup) .lk-name {
+  font-size: 17.5cqw !important;
+  white-space: nowrap !important;
+}
+
+.lk-crest {
+  transform: translate(300px, 26px) scale(.46) !important;
+}
+
+.lockup:not(.hud__mono .lockup) .lk-groom {
+  top: 17% !important;
+  left: 2% !important;
+  right: auto !important;
+  transform: none !important;
+}
+
+.lockup:not(.hud__mono .lockup) .lk-bride {
+  top: 53% !important;
+  left: auto !important;
+  right: 1% !important;
+  transform: none !important;
+}
+
+.lk-heart {
+  transform: translate(34px, -86px);
+}
+
+.lk-swash:not(.lk-swash2) {
+  transform: translate(0, -50px);
+}
+
+/* Prevent parallax gallery columns from overlapping the gallery heading & divider */
+#gallery .chapter__head {
+  position: relative;
+  z-index: 3;
+  margin-bottom: clamp(3.5rem, 7vw, 6rem) !important;
+}
+
+#gallery .gallery__grid {
+  padding-top: clamp(2.5rem, 5vw, 4.5rem) !important;
+  position: relative;
+  z-index: 1;
+}

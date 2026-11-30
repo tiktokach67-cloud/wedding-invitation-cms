@@ -1,0 +1,14 @@
+{
+  "name": "raksmey-pheakdey-clone",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Full clone of Raksmey & Pheakdey Wedding Invitation with Admin Dashboard",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}
