@@ -1,4 +1,5 @@
 import express from 'express';
+import compression from 'compression';
 import multer from 'multer';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -138,6 +139,7 @@ await readAuth();
 
 const app = express();
 app.set('trust proxy', 1);
+app.use(compression());
 app.use(express.json({ limit: '15mb' }));
 
 const storage = multer.diskStorage({
@@ -474,8 +476,8 @@ app.get(['/admin', '/admin/', '/admin.html'], async (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'admin.html'));
 });
 
-// Static assets
-app.use(express.static(PUBLIC_DIR));
+// Static assets (cached 7 days for fast mobile repeat loads; dynamic routes above use no-store)
+app.use(express.static(PUBLIC_DIR, { maxAge: '7d' }));
 
 // Multer / error handler
 app.use((err, _req, res, _next) => {

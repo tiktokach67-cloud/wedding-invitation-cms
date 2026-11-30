@@ -56,4 +56,19 @@ html {
   body {
     touch-action: pan-y;
   }
+  /* Reduce expensive GPU filters & defer off-screen section layout on mobile */
+  .lk-name,
+  .hud__mono,
+  .hud .chip {
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  #gallery,
+  #venue,
+  #gift,
+  #finale {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 700px;
+  }
 }
