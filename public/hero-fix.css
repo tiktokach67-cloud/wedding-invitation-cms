@@ -72,3 +72,7 @@ html {
     contain-intrinsic-size: 1px 700px;
   }
 }
+
+/* Center the square crest box on the closed 3-fold card */
+.e2__tri-crest { translate: -50% -50%; }
+
