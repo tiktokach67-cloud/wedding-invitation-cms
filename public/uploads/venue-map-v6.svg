@@ -42,7 +42,7 @@ text.l{font-family:MapLa,"Cormorant Garamond",serif;font-weight:600;letter-spaci
 <text class="k" x="159" y="80" font-size="11.5" text-anchor="middle">អាហារដ្ឋាន ចក់ បូរិន</text>
 <g class="f"><rect class="f" x="66" y="118" width="24" height="10" rx="1"/><path class="f" d="M64 118 L78 111 L92 118 Z"/></g>
 <text class="k" x="78" y="142" font-size="9.5" text-anchor="middle">សាលាបឋមសិក្សា</text>
-<text class="k" x="78" y="155" font-size="9.5" text-anchor="middle">ស្លាគរ</text>
+<text class="k" x="78" y="155" font-size="9.5" text-anchor="middle">ស្ថាគរ</text>
 <text class="k" x="124" y="176" font-size="9.5" text-anchor="middle">ផ្លូវជាតិលេខ៦២</text>
 <circle class="f" cx="190" cy="163" r="5.5"/>
 <text class="k" x="205" y="151" font-size="8" text-anchor="middle">សង្កាត់ប៉ាលហាល</text>
@@ -51,7 +51,7 @@ text.l{font-family:MapLa,"Cormorant Garamond",serif;font-weight:600;letter-spaci
 <text class="k" x="160" y="252" font-size="9.5" text-anchor="middle">រង្វង់មូលព្រះនារាយណ៍</text>
 <g class="f"><rect class="f" x="256" y="186" width="20" height="9" rx="1"/><path class="f" d="M254 186 L266 180 L278 186 Z"/></g>
 <text class="k" x="305" y="163" font-size="9.5" text-anchor="middle">អនុវិទ្យាល័យហ៊ុនសែន</text>
-<text class="k" x="312" y="180" font-size="9.5" text-anchor="middle">ក្សេងមានជ័យ</text>
+<text class="k" x="312" y="180" font-size="9.5" text-anchor="middle">ក្បែងមានជ័យ</text>
 <circle class="f" cx="392" cy="197" r="5.5"/>
 <text class="k" x="380" y="182" font-size="9.5" text-anchor="middle">មជ្ឈមណ្ឌលកុមារកំព្រា</text>
 <circle class="f" cx="326" cy="240" r="7"/>
