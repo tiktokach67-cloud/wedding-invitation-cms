@@ -87,6 +87,13 @@ async function main() {
     code = code.replace(oldTriRight, newTriRight);
   }
 
+  // 8. Enable smooth scroll (Lenis syncTouch) on mobile & ignoreMobileResize on ScrollTrigger
+  const oldLenis = `Yp&&em!==\`low\`&&(hm=new Fu({lerp:.085,wheelMultiplier:.9}),hm.on(\`scroll\`,Y.update),W.ticker.add(e=>hm.raf(e*1e3)),W.ticker.lagSmoothing(0))`;
+  const newLenis = `!Jp&&(Y.config({ignoreMobileResize:!0}),hm=new Fu({lerp:Yp?.085:.11,wheelMultiplier:.9,syncTouch:!0,touchMultiplier:1.15}),hm.on(\`scroll\`,Y.update),W.ticker.add(e=>hm.raf(e*1e3)),W.ticker.lagSmoothing(0))`;
+  if (code.includes(oldLenis)) {
+    code = code.replace(oldLenis, newLenis);
+  }
+
   await fs.writeFile(mainPath, code, 'utf8');
   console.log('Successfully patched main-DM3xDQch.js (story, gallery, venue map).');
 }
