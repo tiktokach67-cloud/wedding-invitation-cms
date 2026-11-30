@@ -477,7 +477,13 @@ app.get(['/admin', '/admin/', '/admin.html'], async (req, res) => {
 });
 
 // Static assets (cached 7 days for fast mobile repeat loads; dynamic routes above use no-store)
-app.use(express.static(PUBLIC_DIR, { maxAge: '7d' }));
+app.use(express.static(PUBLIC_DIR, {
+  setHeaders(res, filePath) {
+    // Hashed build files never change -> long cache; everything else revalidates via ETag
+    if (/[\\/]assets[\\/]/.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
+    else res.setHeader('Cache-Control', 'no-cache');
+  }
+}));
 
 // Multer / error handler
 app.use((err, _req, res, _next) => {
