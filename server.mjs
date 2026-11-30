@@ -361,8 +361,8 @@ app.get('/img/gallery/gallery.json', async (_req, res) => {
   }
 });
 
-// Dynamic Invitation Index HTML (injects updated images & title/meta)
-app.get(['/', '/index.html'], async (_req, res) => {
+// Dynamic Invitation Index HTML (injects updated images & title/meta/OG tags)
+app.get(['/', '/index.html'], async (req, res) => {
   try {
     const [cfg, rawHtml] = await Promise.all([
       readConfig(),
@@ -374,6 +374,13 @@ app.get(['/', '/index.html'], async (_req, res) => {
     const groomEn = cfg.site?.couple?.groom?.en || '';
     const brideEn = cfg.site?.couple?.bride?.en || '';
     const kickerKm = cfg.i18n?.km?.kicker || 'សិរីសួស្តីអាពាហ៍ពិពាហ៍';
+    const inviteKm = cfg.i18n?.km?.inviteTo || 'សូមគោរពអញ្ជើញ';
+    const origin = `${req.protocol}://${req.get('host')}`;
+    const ogTitle = cfg.og?.title || `${kickerKm} · ${groomKm} & ${brideKm}`;
+    const ogDesc = cfg.og?.description || `${inviteKm} · You are warmly invited to the wedding of ${groomEn} & ${brideEn}`;
+    const rawOgImg = imgs.ogImage || imgs.heroDesktop || '/og.jpg';
+    const ogImageUrl = /^https?:\/\//i.test(rawOgImg) ? rawOgImg : `${origin}${rawOgImg.startsWith('/') ? '' : '/'}${rawOgImg}`;
+
     const heroCover = cfg.heroCover || {};
     const sections = cfg.sections || {};
     const hiddenCss = ['words', 'couple', 'countdown', 'programme', 'story', 'pond', 'gallery', 'venue', 'gift']
@@ -396,7 +403,23 @@ app.get(['/', '/index.html'], async (_req, res) => {
     );
     html = html.replace(
       /<meta name="description" content="[^"]*" \/>/,
-      `<meta name="description" content="សូមគោរពអញ្ជើញចូលរួមពិធីអាពាហ៍ពិពាហ៍ ${escapeHtml(groomKm)} &amp; ${escapeHtml(brideKm)} · ${escapeHtml(groomEn)} &amp; ${escapeHtml(brideEn)} wedding invitation" />`
+      `<meta name="description" content="${escapeHtml(ogDesc)}" />`
+    );
+    html = html.replace(
+      /<meta property="og:title" content="[^"]*" \/>/,
+      `<meta property="og:title" content="${escapeHtml(ogTitle)}" />`
+    );
+    html = html.replace(
+      /<meta property="og:description" content="[^"]*" \/>/,
+      `<meta property="og:description" content="${escapeHtml(ogDesc)}" />`
+    );
+    html = html.replace(
+      /<meta property="og:image" content="[^"]*" \/>/,
+      `<meta property="og:image" content="${escapeHtml(ogImageUrl)}" />`
+    );
+    html = html.replace(
+      /<meta property="og:url" content="[^"]*" \/>/,
+      `<meta property="og:url" content="${escapeHtml(origin)}/" />`
     );
 
     const replaceImg = (pattern, newUrl) => {

@@ -70,6 +70,10 @@ const I18N = {
     heroScrollEn: 'សារណែនាំរំកិលចុះ (អង់គ្លេស)',
     heroImgTitle: 'រូបភាពផ្ទៃខាងក្រោយក្របធៀបការធំ',
     heroImgSub: 'ផ្ទុកឡើងរូបភាពថ្មីសម្រាប់អេក្រង់កុំព្យូទ័រ និងទូរស័ព្ទ។',
+    ogCardTitle: 'រូបភាពតំណភ្ជាប់ (Telegram / Facebook Thumbnail)',
+    ogCardSub: 'រូបភាព និងចំណងជើងដែលបង្ហាញពេលផ្ញើតំណភ្ជាប់តាម Telegram ឬ Facebook (ទុកទទេដើម្បីប្រើរូប Hero ស្វ័យប្រវត្តិ)។',
+    ogTitleLabel: 'ចំណងជើងពេលផ្ញើតំណ (OG Title)',
+    ogDescLabel: 'ការពិពណ៌នាពេលផ្ញើតំណ (OG Description)',
     cardSectionTitle: 'សន្លឹកធៀបការផ្លូវការ',
     cardSectionSub: 'កែប្រែឈ្មោះមាតាបិតា ឈ្មោះកូនប្រុស-ស្រី ខ្លឹមសារអញ្ជើញ និងរូបភាពស៊ុមកោង។',
     cardPhotoTitle: 'រូបភាពស៊ុមកោងក្បែរសន្លឹកធៀបការ',
@@ -194,6 +198,7 @@ const I18N = {
     slots: {
       heroDesktop: ['រូបភាពក្របមុខ (កុំព្យូទ័រ)', 'រូបភាពផ្តេកពេញអេក្រង់លើកុំព្យូទ័រ'],
       heroMobile: ['រូបភាពក្របមុខ (ទូរស័ព្ទ)', 'រូបភាពបញ្ឈរលើអេក្រង់ទូរស័ព្ទ'],
+      ogImage: ['រូបភាពតំណភ្ជាប់ (Thumbnail)', 'បង្ហាញពេលផ្ញើតំណតាម Telegram / Facebook (1200×630)'],
       words: ['រូបភាពកាតអញ្ជើញ', 'រូបភាពស៊ុមកោងក្បែរសន្លឹកធៀបការ'],
       couple: ['រូបភាពគូស្វាមីភរិយា', 'រូបភាពគូស្វាមីភរិយានៅកណ្តាល'],
       pondPortrait: ['រូបភាពស្រះឈូក (បញ្ឈរ)', 'រូបភាពផ្ទៃទឹកសម្រាប់អេក្រង់បញ្ឈរ'],
@@ -262,6 +267,10 @@ const I18N = {
     heroScrollEn: 'Scroll Cue Text (English)',
     heroImgTitle: 'Hero Cover Background Photos',
     heroImgSub: 'Upload or paste URLs for desktop and mobile hero background images.',
+    ogCardTitle: 'Link Share Thumbnail (Telegram / Facebook)',
+    ogCardSub: 'Thumbnail image and title shown when sharing the link on Telegram or Facebook (defaults to your Hero Desktop image if left blank).',
+    ogTitleLabel: 'Share Title (OG Title)',
+    ogDescLabel: 'Share Description (OG Description)',
     cardSectionTitle: 'Formal Invitation Card',
     cardSectionSub: 'Edit parents, full couple names, formal invitation wording, and the arched portrait photo.',
     cardPhotoTitle: 'Arched Portrait Photo',
@@ -386,6 +395,7 @@ const I18N = {
     slots: {
       heroDesktop: ['Hero Cover (Desktop)', 'Full-screen landscape hero image'],
       heroMobile: ['Hero Cover (Mobile)', 'Portrait hero image on mobile screens'],
+      ogImage: ['Share Link Thumbnail (OG Image)', 'Preview image shown on Telegram / Facebook (1200×630)'],
       words: ['Invitation Card Portrait', 'Arched photo beside the formal invitation card'],
       couple: ['Couple Portrait', 'Center scalloped couple photo'],
       pondPortrait: ['Lotus Pond (Portrait)', 'Interactive water pond image (vertical screens)'],
@@ -667,11 +677,15 @@ $('#btn-jump-programme').onclick = () => {
 function renderHero() {
   const { i18n } = config;
   if (!config.heroCover) config.heroCover = { groomKm: '', brideKm: '' };
+  if (!config.og) config.og = { title: '', description: '' };
   bindInput('hero-groom-km', () => config.heroCover.groomKm || '', (v) => (config.heroCover.groomKm = v));
   bindInput('hero-bride-km', () => config.heroCover.brideKm || '', (v) => (config.heroCover.brideKm = v));
   bindInput('hero-scroll-km', () => i18n.km.scrollOpen, (v) => (i18n.km.scrollOpen = v));
   bindInput('hero-scroll-en', () => i18n.en.scrollOpen, (v) => (i18n.en.scrollOpen = v));
+  bindInput('og-title', () => config.og.title || '', (v) => (config.og.title = v));
+  bindInput('og-desc', () => config.og.description || '', (v) => (config.og.description = v));
   renderImageSlots('hero-images-grid', ['heroDesktop', 'heroMobile']);
+  renderImageSlots('og-images-grid', ['ogImage']);
 }
 
 function renderCard() {
