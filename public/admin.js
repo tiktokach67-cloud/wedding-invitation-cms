@@ -680,13 +680,33 @@ $('#btn-jump-programme').onclick = () => {
 };
 
 function renderHero() {
-  const { i18n } = config;
+  const { site, i18n } = config;
   if (!config.heroCover) config.heroCover = { groomKm: '', brideKm: '' };
   if (!config.og) config.og = { title: '', description: '' };
   bindInput('hero-groom-km', () => config.heroCover.groomKm || '', (v) => (config.heroCover.groomKm = v));
   bindInput('hero-bride-km', () => config.heroCover.brideKm || '', (v) => (config.heroCover.brideKm = v));
   bindInput('hero-scroll-km', () => i18n.km.scrollOpen, (v) => (i18n.km.scrollOpen = v));
   bindInput('hero-scroll-en', () => i18n.en.scrollOpen, (v) => (i18n.en.scrollOpen = v));
+  bindInput('hero-venue-name-km', () => site.venue.name.km, (v) => {
+    site.venue.name.km = v;
+    const el = $('#venue-name-km');
+    if (el) el.value = v;
+  });
+  bindInput('hero-venue-name-en', () => site.venue.name.en, (v) => {
+    site.venue.name.en = v;
+    const el = $('#venue-name-en');
+    if (el) el.value = v;
+  });
+  bindInput('hero-venue-addr-km', () => site.venue.address.km, (v) => {
+    site.venue.address.km = v;
+    const el = $('#venue-addr-km');
+    if (el) el.value = v;
+  });
+  bindInput('hero-venue-addr-en', () => site.venue.address.en, (v) => {
+    site.venue.address.en = v;
+    const el = $('#venue-addr-en');
+    if (el) el.value = v;
+  });
   bindInput('og-title', () => config.og.title || '', (v) => (config.og.title = v));
   bindInput('og-desc', () => config.og.description || '', (v) => (config.og.description = v));
   renderImageSlots('hero-images-grid', ['heroDesktop', 'heroMobile']);
