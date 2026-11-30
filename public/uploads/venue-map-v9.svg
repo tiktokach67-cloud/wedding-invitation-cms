@@ -6,8 +6,8 @@ line,circle,path,rect{stroke:#d6a348;fill:none;stroke-linecap:round}
 .f{fill:#d6a348;stroke:none}
 text{fill:#d6a348;font-family:MapKm,"Kantumruy Pro","Khmer OS",sans-serif}
 text.l{font-family:MapLa,"Cormorant Garamond",serif;font-weight:600;letter-spacing:.3px}
-@keyframes venueZoomOut{0%{transform:scale(1.18)}65%,85%{transform:scale(1)}100%{transform:scale(1.18)}}
-.venue-zoom{transform-origin:159px 96px;animation:venueZoomOut 2.6s ease-in-out infinite}
+@keyframes venueZoomOut{0%{transform:scale(1.2)}60%,75%{transform:scale(1)}100%{transform:scale(1.2)}}
+.venue-zoom{transform-origin:159px 96px;animation:venueZoomOut 1.15s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.venue-zoom{animation:none}}
 </style></defs>
 <line x1="75" y1="207" x2="211" y2="207" stroke-width="1.6"/>
