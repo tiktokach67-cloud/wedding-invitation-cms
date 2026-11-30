@@ -653,6 +653,11 @@ function renderTrifold() {
   bindInput('tri-bride-init-km', () => site.couple.bride.initialKm, (v) => (site.couple.bride.initialKm = v));
   bindInput('tri-invite-km', () => i18n.km.inviteTo, (v) => (i18n.km.inviteTo = v));
   bindInput('tri-invite-en', () => i18n.en.inviteTo, (v) => (i18n.en.inviteTo = v));
+  bindInput('tri-wedding-date', () => isoToLocalInput(site.date), (v) => {
+    site.date = localInputToIso(v);
+    const wd = $('#wedding-date');
+    if (wd) wd.value = v;
+  });
   bindInput('tri-contact-title-km', () => i18n.km.contactTitle, (v) => (i18n.km.contactTitle = v));
   bindInput('tri-contact-title-en', () => i18n.en.contactTitle, (v) => (i18n.en.contactTitle = v));
   bindInput('tri-house-label-km', () => i18n.km.houseLabel, (v) => (i18n.km.houseLabel = v));
