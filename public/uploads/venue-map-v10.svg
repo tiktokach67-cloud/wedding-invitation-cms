@@ -6,9 +6,6 @@ line,circle,path,rect{stroke:#d6a348;fill:none;stroke-linecap:round}
 .f{fill:#d6a348;stroke:none}
 text{fill:#d6a348;font-family:MapKm,"Kantumruy Pro","Khmer OS",sans-serif}
 text.l{font-family:MapLa,"Cormorant Garamond",serif;font-weight:600;letter-spacing:.3px}
-@keyframes venueZoomOut{0%{transform:scale(1.2)}60%,75%{transform:scale(1)}100%{transform:scale(1.2)}}
-.venue-zoom{transform-origin:159px 96px;animation:venueZoomOut 1.15s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.venue-zoom{animation:none}}
 </style></defs>
 <line x1="75" y1="207" x2="211" y2="207" stroke-width="1.6"/>
 <line x1="247" y1="207" x2="421" y2="207" stroke-width="1.6"/>
@@ -40,11 +37,11 @@ text.l{font-family:MapLa,"Cormorant Garamond",serif;font-weight:600;letter-spaci
 <path class="f" d="M214 228 l-1 4 l-3 -3 z"/>
 <line x1="462" y1="238" x2="452" y2="228" stroke-width="1"/>
 <path class="f" d="M452 228 l4 0.5 l-2.5 3 z"/>
-<g class="venue-zoom">
+<g transform="translate(159 96)"><g><animateTransform attributeName="transform" type="scale" values="1.22; 1; 1.22" keyTimes="0; 0.65; 1" calcMode="spline" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1" dur="1.15s" repeatCount="indefinite"/><g transform="translate(-159 -96)">
 <g class="f"><rect class="f" x="136" y="96" width="46" height="25" rx="1"/><path class="f" d="M134 96 L159 87 L184 96 Z"/></g>
 <g opacity=".9"><rect x="140.0" y="101" width="5" height="5" style="fill:#8a4049;stroke:none"/><rect x="140.0" y="110" width="5" height="5" style="fill:#8a4049;stroke:none"/><rect x="148.5" y="101" width="5" height="5" style="fill:#8a4049;stroke:none"/><rect x="148.5" y="110" width="5" height="5" style="fill:#8a4049;stroke:none"/><rect x="157.0" y="101" width="5" height="5" style="fill:#8a4049;stroke:none"/><rect x="157.0" y="110" width="5" height="5" style="fill:#8a4049;stroke:none"/><rect x="165.5" y="101" width="5" height="5" style="fill:#8a4049;stroke:none"/><rect x="165.5" y="110" width="5" height="5" style="fill:#8a4049;stroke:none"/><rect x="174.0" y="101" width="5" height="5" style="fill:#8a4049;stroke:none"/><rect x="174.0" y="110" width="5" height="5" style="fill:#8a4049;stroke:none"/></g>
 <text class="k" x="159" y="80" font-size="11.5" text-anchor="middle">អាហារដ្ឋាន ចក់ បូរិន</text>
-</g>
+</g></g></g>
 <g class="f"><rect class="f" x="66" y="118" width="24" height="10" rx="1"/><path class="f" d="M64 118 L78 111 L92 118 Z"/></g>
 <text class="k" x="78" y="142" font-size="9.5" text-anchor="middle">សាលាបឋមសិក្សា</text>
 <text class="k" x="78" y="155" font-size="9.5" text-anchor="middle">ស្ថាគរ</text>
